@@ -10,7 +10,7 @@ All results come from **device simulations, not measured cells**. The models her
 
 ## Data
 
-The raw files in `data/raw/` come from this public dataset, used under its CC BY 4.0 license:
+The three `.xlsx` files in this repository come from this public dataset, used under its CC BY 4.0 license:
 
 > Ghosh, A. (2025). *All Data for RbSnBr3* [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.17045881
 
@@ -36,11 +36,10 @@ Files used:
 
 ```bash
 pip install -r requirements.txt
-cd src
 python analysis.py
 ```
 
-The script writes `results/metrics.json` and three figures to `results/figures/`.
+The script writes `metrics.json` and three PNG figures to the repository folder.
 
 ## Results
 
@@ -58,7 +57,7 @@ Linear fits of simulated PCE against temperature:
 
 The most efficient device (WS₂) also loses efficiency fastest with heat. In this simulation, choosing the transport layer is a trade-off between peak efficiency and thermal sensitivity.
 
-![PCE vs temperature](results/figures/pce_vs_temperature_devices.png)
+![PCE vs temperature](pce_vs_temperature_devices.png)
 
 ### 2. Can the models predict hotter conditions they never saw?
 
@@ -72,7 +71,7 @@ Each model was trained on Device IV data at or below 425 K and tested on 425–5
 
 On a random split every model looks almost perfect. On the unseen hot range, the random forest fails: tree models cannot predict values outside the range they were trained on, so its prediction stays flat while true efficiency keeps falling. Random forest is the model family used in our published study. For stability and degradation prediction, where the goal is to forecast conditions not yet tested, this points to models that can extrapolate, such as physics-informed or parametric models, and to testing them on held-out conditions rather than random splits.
 
-![Extrapolation test](results/figures/extrapolation_test.png)
+![Extrapolation test](extrapolation_test.png)
 
 ### 3. One-at-a-time sensitivity
 
@@ -93,7 +92,7 @@ Range of simulated PCE across each parameter sweep, with all other parameters he
 
 Defect densities dominate. Mobility and dielectric permittivity barely change PCE when varied one at a time near the optimized design. Our published random forest ranked dielectric permittivity as highly important, so the two methods disagree on that parameter. One-at-a-time sweeps cannot capture interactions between parameters, so the gap is worth testing with a joint, multi-parameter design of experiments.
 
-![One-at-a-time sensitivity](results/figures/oat_sensitivity.png)
+![One-at-a-time sensitivity](oat_sensitivity.png)
 
 ## Limitations
 
@@ -113,4 +112,4 @@ Kutub Uddin Apu, co-author of the RbSnBr₃ study (software, validation, formal 
 
 ## License
 
-Code: MIT License (see `LICENSE`). Data in `data/raw/`: CC BY 4.0, © Avijit Ghosh, redistributed unchanged with attribution.
+Code: MIT License (see `LICENSE`). Data (the three `.xlsx` files): CC BY 4.0, © Avijit Ghosh, redistributed unchanged with attribution.
