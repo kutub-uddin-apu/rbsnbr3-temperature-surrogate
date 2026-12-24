@@ -3,7 +3,7 @@
 Source: Ghosh, A. (2025). All Data for RbSnBr3 [Dataset]. Zenodo.
 https://doi.org/10.5281/zenodo.17045881 (CC BY 4.0)
 
-Expected files in data/raw/:
+Expected files in the repository root:
     Figure 15.xlsx      temperature sweep, Devices I-IV, 270-360 K
     Figure 17,18.xlsx   one-at-a-time parameter sweeps for the optimized device
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 import openpyxl
 import pandas as pd
 
-RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
+RAW = Path(__file__).resolve().parent
 METRICS = ["Voc_V", "Jsc_mA_cm2", "FF_pct", "PCE_pct"]
 DEVICES = {
     "I": "ITO/SnS2/RbSnBr3",
