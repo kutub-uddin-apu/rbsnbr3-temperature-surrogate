@@ -1,0 +1,96 @@
+{
+  "temperature_coefficients": [
+    {
+      "set": "Device I (270-360 K)",
+      "T_min_K": 270.0,
+      "T_max_K": 360.0,
+      "dPCE_pct_dT": -0.028655327090909212,
+      "dFF_pct_dT": -0.054781283030303274,
+      "PCE_at_300K": 29.6728712,
+      "relative_PCE_coeff_pct_per_K": -0.0965707932264715,
+      "dVoc_dT_mV_per_K": -0.21832735030303166
+    },
+    {
+      "set": "Device II (270-360 K)",
+      "T_min_K": 270.0,
+      "T_max_K": 360.0,
+      "dPCE_pct_dT": -0.034950125818181924,
+      "dFF_pct_dT": -0.056639269515151774,
+      "PCE_at_300K": 30.9306996,
+      "relative_PCE_coeff_pct_per_K": -0.1129949411754719,
+      "dVoc_dT_mV_per_K": -0.3511399375757587
+    },
+    {
+      "set": "Device III (270-360 K)",
+      "T_min_K": 270.0,
+      "T_max_K": 360.0,
+      "dPCE_pct_dT": -0.04593899200000007,
+      "dFF_pct_dT": -0.05532159072727302,
+      "PCE_at_300K": 31.4487356,
+      "relative_PCE_coeff_pct_per_K": -0.14607579962610664,
+      "dVoc_dT_mV_per_K": -0.6904489042424286
+    },
+    {
+      "set": "Device IV (270-360 K)",
+      "T_min_K": 270.0,
+      "T_max_K": 360.0,
+      "dPCE_pct_dT": -0.04967082242424241,
+      "dFF_pct_dT": -0.05998111521212147,
+      "PCE_at_300K": 33.2543944,
+      "relative_PCE_coeff_pct_per_K": -0.14936619150773772,
+      "dVoc_dT_mV_per_K": -0.673061146060607
+    },
+    {
+      "set": "Device IV (275-500 K)",
+      "T_min_K": 275.0,
+      "T_max_K": 500.0,
+      "dPCE_pct_dT": -0.04941624010295053,
+      "dFF_pct_dT": -0.06023298093753569,
+      "PCE_at_300K": 33.2543944,
+      "relative_PCE_coeff_pct_per_K": -0.1486006315693138,
+      "dVoc_dT_mV_per_K": -0.7476183769462299
+    }
+  ],
+  "surrogates": {
+    "interpolation_random_80_20": {
+      "linear": {
+        "R2": 0.9999915194492024,
+        "MAE_pct": 0.008247048981323602
+      },
+      "quadratic": {
+        "R2": 0.9999982782351386,
+        "MAE_pct": 0.0034586754140267574
+      },
+      "random_forest": {
+        "R2": 0.9994764932973572,
+        "MAE_pct": 0.06401472099999098
+      }
+    },
+    "extrapolation_T_above_425K": {
+      "linear": {
+        "R2": 0.998732332086429,
+        "MAE_pct": 0.03314448924368746
+      },
+      "quadratic": {
+        "R2": 0.999442864033102,
+        "MAE_pct": 0.021428144773454165
+      },
+      "random_forest": {
+        "R2": -3.3875262661710677,
+        "MAE_pct": 1.9447367642121272
+      }
+    }
+  },
+  "one_at_a_time_PCE_span_pct": {
+    "Defect": 28.417372299999997,
+    "Interface defect": 14.707002400000004,
+    "left contact": 11.940410300000003,
+    "temperature": 11.100570899999997,
+    "bandgap": 8.527808200000003,
+    "Doping": 8.436164500000004,
+    "Thickness": 3.590539299999996,
+    "Hole mobility": 0.007212499999994293,
+    "Electron mobility": 0.002174999999994043,
+    "Dielectric permitivity": 0.0020020999999985634
+  }
+}
